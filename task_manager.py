@@ -12,3 +12,8 @@ def load_tasks():
             return []
 
     return []
+
+
+def save_tasks(tasks):
+    with open(FILE_NAME, "w") as file:
+        json.dump(tasks, file, indent=4)
