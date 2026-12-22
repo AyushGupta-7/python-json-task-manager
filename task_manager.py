@@ -48,3 +48,18 @@ def view_tasks(tasks):
         print(f"Name: {task["name"]}")
         print(f"Status: {task[status]}")
         print("---------------------------")
+
+
+def complete_task(tasks):
+    task_id = int(input("Enter task ID: "))
+
+    for task in tasks:
+        if task[id] == task_id:
+            task["completed"] = True
+            save_tasks(tasks)
+            print(f"Task {task[id]} marked as completed")
+            return
+
+    print("Task not found")
+
+    
