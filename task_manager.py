@@ -32,3 +32,19 @@ def add_task(tasks):
     save_tasks(tasks)
 
     print("Task added successfully!")
+
+
+def view_tasks(tasks):
+    if not tasks:
+        print("No tasks available")
+        return
+
+    print("\n----- YOUR TASKS -----")
+
+    for task in tasks:
+        status = "Completed" if task['completed'] else "Pending"
+
+        print(f"ID: {task["id"]}")
+        print(f"Name: {task["name"]}")
+        print(f"Status: {task[status]}")
+        print("---------------------------")
