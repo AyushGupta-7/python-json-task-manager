@@ -17,3 +17,18 @@ def load_tasks():
 def save_tasks(tasks):
     with open(FILE_NAME, "w") as file:
         json.dump(tasks, file, indent=4)
+
+
+def add_task(tasks):
+    task_name = str(input("Enter task name: "))
+
+    task = {
+        "id": len(tasks) + 1,
+        "name": task_name,
+        "completed": False
+    }
+
+    tasks.append(task)
+    save_tasks(tasks)
+
+    print("Task added successfully!")
