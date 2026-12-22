@@ -62,4 +62,15 @@ def complete_task(tasks):
 
     print("Task not found")
 
-    
+
+def delete_task(tasks):
+    task_id = int(input("Enter task ID: "))
+
+    for task in tasks:
+        if task[id] == task_id:
+            tasks.remove(task)
+            save_tasks(tasks)
+            print(f"Task {task[id]} is deleted successfully!")
+            return
+
+    print("Task not found")
